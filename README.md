@@ -2,7 +2,7 @@
 
 R code for:
 
-> Faure-Beaulieu N, Dulvy NK, Horton M, Lombard AT. *Estimation of total shark and ray catch in South Africa's hake trawl fishery from comparing logbook and observer catch records.* ICES Journal of Marine Science (ICES-2026-436).
+> Faure-Beaulieu N, Dulvy NK, Lombard AT. *Estimation of total shark and ray catch in South Africa's hake trawl fishery from comparing logbook and observer catch records.* ICES Journal of Marine Science (ICES-2026-436).
 
 The code runs the whole analysis, from the raw logbook and observer tables to every figure and table in the paper and supplementary material.
 
