@@ -1,0 +1,20 @@
+# Only code and documentation go on GitHub. Everything else is ignored, so
+# data files can never be committed by accident, even if copied in here.
+*
+!*/
+!*.R
+!README.md
+!LICENSE
+!.gitignore
+!ICES_catch_paper.Rproj
+
+# Never commit data, outputs or R session files
+*.csv
+*.rds
+*.RDS
+*.RData
+*.Rhistory
+*.xlsx
+*.shp
+.Rproj.user/
+.DS_Store
