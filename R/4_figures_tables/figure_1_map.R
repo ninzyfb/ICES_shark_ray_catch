@@ -32,15 +32,16 @@ ggplot() +
   geom_sf(data = grid_sf, fill = "transparent", colour = "black", linewidth = 0.1) +
   city_placement +
   theme_minimal(base_size = 14) +
-   coord_sf(
-    xlim = c(15, 28),   # your desired longitude range
-    ylim = c(-38, -28), # your desired latitude range
-    expand = FALSE       # set TRUE if you want a small buffer around the limits
-  ) +
+  coord_sf(xlim = c(13.6, 27.7), ylim = c(-37.4, -29.5), expand = FALSE)+
+  #coord_sf(
+  #  xlim = c(15, 28),   # your desired longitude range
+  #  ylim = c(-38, -28), # your desired latitude range
+  #  expand = FALSE       # set TRUE if you want a small buffer around the limits
+  #) +
   theme(axis.title = element_blank(),
-        axis.text = element_text(size = 15,colour = "black"),
+        axis.text = element_text(size = 13,colour = "black"),
         legend.text = element_text(size = 7),
         legend.position = "bottom")
 
 ggsave(file.path(dirs$figures, "Figure_1_fishing_grounds.png"),
-       width = 7, height = 6, units = "in", dpi = 300)
+       width = 170, height = 110, units = "mm", dpi = 600)

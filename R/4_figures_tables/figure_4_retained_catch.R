@@ -217,13 +217,19 @@ p_bottom <- ggplot(whole_bottom, aes(x = year, y = total_catch)) +
   facet_grid(sector ~ group,
              labeller = labeller(group = label_parsed)) +     # read the column titles as plotmath -> italic Latin names
   shared_layers +
-  labs(subtitle = "Sharks at the highest taxonomic resolution available in logbooks")
+  labs(subtitle = "Sharks at the highest taxonomic resolution available in logbooks:")
 
 
 #### 8. Stack the blocks and save ####
 # guides = "collect" merges the identical legends of both blocks into one at the top
 fig4 <- p_top / p_bottom + plot_layout(guides = "collect") &
-  theme(legend.position = "none")
+  theme(legend.position = "none")+
+  theme(text        = element_text(size = 10),
+        axis.text   = element_text(size = 7),
+        axis.title  = element_text(size = 10),
+        strip.text  = element_text(size = 10, face = "bold"),
+        legend.text = element_text(size = 8))
 
 fig4
-ggsave(file.path(dirs$figures, "Figure_4_retained_catch.png"), fig4, width = 10, height = 9, dpi = 600, bg = "white")
+ggsave(file.path(dirs$figures, "Figure_4_retained_catch.png"), fig4,
+       width = 170, height = 150, units = "mm", dpi = 600, bg = "white")

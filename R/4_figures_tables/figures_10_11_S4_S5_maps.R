@@ -19,20 +19,20 @@ theme_paper <- theme_bw(base_size = 12) +
         legend.position  = "bottom",
         axis.text        = element_text(colour = "black"))
 
-save_fig <- function(p, name, width = 10, height = 7) {
+save_fig <- function(p, name, width = 170, height = 90) {
   path <- file.path(dirs$figures, name)
-  ggsave(path, p, dpi = 300, width = width, height = height)
+  ggsave(path, p, dpi = 600, width = width, height = height,units = "mm", bg = "white")
   message("  saved: ", path)
 }
 
 
 # CITY PLACEMENT 1 ####
-text_size = 4
+text_size = 2.5
 city_placement = 
   list(geom_sf(
     data = sa_coastal_cities,
     colour = "black",
-    size = 1
+    size = 0.6
   ) ,
   # cape town and saldanha
   geom_text(
@@ -144,14 +144,16 @@ if (file.exists(grid_file)) {
       (if (cities) city_placement else NULL) +
       scale_fill_manual(values = cols, name = fill_lab, drop = TRUE, na.value = "grey90") +
       coord_sf(xlim = bbox[c("xmin", "xmax")], ylim = bbox[c("ymin", "ymax")], expand = TRUE) +
-      theme_minimal(base_size = 10) +
-      theme(legend.position = "bottom",
-            legend.title    = element_text(size = 14),
-            axis.title      = element_blank(),
-            legend.key.width = unit(1.2, "cm"),
-            legend.text = element_text(size = 14),
-            strip.text = element_text(size = 14),
-            panel.grid      = element_line(colour = "grey90")) +
+      theme_minimal(base_size = 7) +
+      theme(legend.position  = "bottom",
+            legend.title     = element_text(size = 7),
+            legend.text      = element_text(size = 6.5),
+            axis.title       = element_blank(),
+            axis.text        = element_text(size = 6, colour = "black"),
+            legend.key.width = unit(0.5, "cm"),
+            legend.key.height = unit(0.3, "cm"),
+            strip.text       = element_text(size = 7),
+            panel.grid       = element_line(colour = "grey90")) +
       guides(fill = guide_legend(nrow = 1))
   }
   
